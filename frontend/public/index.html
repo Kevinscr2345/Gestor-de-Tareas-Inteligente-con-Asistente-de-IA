@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestor de Tareas Inteligente con Asistente de IA integrado y SQL Server Express.">
+    <title>Gestor de Tareas Inteligente con IA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="../css/principal.css">
+    <link rel="stylesheet" href="../css/tareas.css">
+</head>
+<body>
+    <div id="contenedor-principal" class="app-container">
+        <!-- Encabezado Principal -->
+        <header class="encabezado">
+            <div class="encabezado-superior">
+                <div class="logo-contenedor">
+                    <span class="icono-ia">🤖</span>
+                    <h1>Gestor de Tareas Inteligente</h1>
+                </div>
+                <div id="indicador-bd" class="insignia-bd estado-verificando">
+                    <span class="punto-estado"></span>
+                    <span class="texto-estado">Comprobando Conexión BD...</span>
+                </div>
+            </div>
+            <p class="subtitulo">Potenciado por Asistencia de IA y SQL Server Express</p>
+        </header>
+
+        <!-- Formulario para Nueva Tarea -->
+        <section class="seccion-formulario">
+            <h2>Crear Nueva Tarea</h2>
+            <form id="formulario-tarea" class="tarjeta-formulario">
+                <div class="campo-grupo">
+                    <label for="input-titulo">Título de la Tarea</label>
+                    <input type="text" id="input-titulo" placeholder="Ej: Implementar módulo de autenticación..." required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="input-descripcion">Descripción</label>
+                    <textarea id="input-descripcion" rows="3" placeholder="Detalles o especificaciones de la tarea..."></textarea>
+                </div>
+
+                <div class="filas-grupo">
+                    <div class="campo-grupo">
+                        <label for="select-prioridad">Prioridad</label>
+                        <select id="select-prioridad">
+                            <option value="Alta">Alta 🔴</option>
+                            <option value="Media" selected>Media 🟡</option>
+                            <option value="Baja">Baja 🟢</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="input-vencimiento">Fecha de Vencimiento</label>
+                        <input type="date" id="input-vencimiento">
+                    </div>
+                </div>
+
+                <button type="submit" id="boton-guardar" class="boton-primario">
+                    <span>+ Guardar Tarea en BD</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Resumen de Estadísticas -->
+        <div class="panel-estadisticas">
+            <div class="tarjeta-est">
+                <span class="est-titulo">Total de Tareas</span>
+                <span id="est-total" class="est-valor">0</span>
+            </div>
+            <div class="tarjeta-est">
+                <span class="est-titulo">Pendientes</span>
+                <span id="est-pendientes" class="est-valor valor-pendiente">0</span>
+            </div>
+            <div class="tarjeta-est">
+                <span class="est-titulo">Completadas</span>
+                <span id="est-completadas" class="est-valor valor-completado">0</span>
+            </div>
+        </div>
+
+        <!-- Seccion Tabla de Tareas -->
+        <section class="seccion-tareas">
+            <div class="encabezado-tareas">
+                <h2>📋 Lista de Tareas Registradas (SQL Server)</h2>
+                <button id="boton-recargar" class="boton-secundario">🔄 Actualizar Tabla</button>
+            </div>
+
+            <!-- Contenedor Responsivo para la Tabla -->
+            <div id="contenedor-lista-tareas" class="contenedor-tabla-responsivo">
+                <!-- Se renderizará la tabla HTML dinámicamente desde lista_tareas.js -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Script Principal -->
+    <script type="module" src="../js/aplicacion.js"></script>
+</body>
+</html>

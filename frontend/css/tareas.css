@@ -1,0 +1,305 @@
+/* Estilos específicos del componente de tareas, tabla HTML y estadísticas */
+
+.tarjeta-formulario {
+    background: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.campo-grupo label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-texto-secundario);
+}
+
+.campo-grupo input,
+.campo-grupo textarea,
+.campo-grupo select {
+    background: #0f172a;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--color-texto);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+}
+
+.campo-grupo input:focus,
+.campo-grupo textarea:focus,
+.campo-grupo select:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+.filas-grupo {
+    display: flex;
+    gap: 1rem;
+}
+
+.boton-primario {
+    background: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 0.85rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.boton-primario:hover {
+    background: var(--color-primario-hover);
+    transform: translateY(-1px);
+}
+
+.boton-primario:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.boton-secundario {
+    background: transparent;
+    border: 1px solid var(--color-borde);
+    color: var(--color-texto-secundario);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.boton-secundario:hover {
+    color: var(--color-texto);
+    border-color: var(--color-texto);
+}
+
+/* Panel de Estadísticas */
+.panel-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.tarjeta-est {
+    background: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.est-titulo {
+    font-size: 0.85rem;
+    color: var(--color-texto-secundario);
+    font-weight: 500;
+}
+
+.est-valor {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-texto);
+}
+
+.valor-pendiente { color: #fde68a; }
+.valor-completado { color: #6ee7b7; }
+
+/* Contenedor de la Lista de Tareas */
+.seccion-tareas {
+    background: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 1.5rem;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.encabezado-tareas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* TABLA DE TAREAS */
+.contenedor-tabla-responsivo {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+}
+
+.tabla-tareas {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92rem;
+    background: #111827;
+}
+
+.tabla-tareas th {
+    background: #1e293b;
+    color: var(--color-texto-secundario);
+    font-weight: 600;
+    padding: 0.85rem 1rem;
+    border-bottom: 2px solid var(--color-borde);
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+}
+
+.tabla-tareas td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-borde);
+    vertical-align: middle;
+}
+
+.tabla-tareas tbody tr {
+    transition: background 0.15s ease;
+}
+
+.tabla-tareas tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.tabla-tareas tbody tr.fila-completada {
+    background: rgba(16, 185, 129, 0.03);
+}
+
+.col-id {
+    font-weight: 600;
+    color: var(--color-texto-secundario);
+    font-size: 0.85rem;
+}
+
+.titulo-tarea-tabla {
+    font-weight: 600;
+    color: var(--color-texto);
+    font-size: 1rem;
+}
+
+.desc-tarea-tabla {
+    color: var(--color-texto-secundario);
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+}
+
+.texto-tachado {
+    text-decoration: line-through;
+    color: var(--color-texto-secundario);
+}
+
+/* Insignias de Prioridad */
+.insignia-prioridad {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.prioridad-alta { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+.prioridad-media { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.3); }
+.prioridad-baja { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+/* Botones de Estado */
+.boton-estado {
+    border: none;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.estado-pendiente {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.estado-pendiente:hover {
+    background: rgba(245, 158, 11, 0.3);
+}
+
+.estado-completada {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.estado-completada:hover {
+    background: rgba(16, 185, 129, 0.3);
+}
+
+/* Caja de Sugerencia IA */
+.caja-sugerencia-ia {
+    background: rgba(99, 102, 241, 0.08);
+    border-left: 3px solid var(--color-primario);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.83rem;
+    color: #c7d2fe;
+    line-height: 1.4;
+}
+
+.sin-sugerencia {
+    color: var(--color-texto-secundario);
+    font-size: 0.85rem;
+}
+
+.boton-eliminar-tarea {
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.boton-eliminar-tarea:hover {
+    background: var(--color-peligro);
+    color: white;
+}
+
+/* Mensajes */
+.mensaje-vacio {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--color-texto-secundario);
+}
+
+.mensaje-vacio span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.mensaje-error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+    padding: 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
